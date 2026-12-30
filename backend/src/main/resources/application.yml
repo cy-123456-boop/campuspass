@@ -1,0 +1,45 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: campuspass
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/campuspass?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 2
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      timeout: 3s
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+campuspass:
+  jwt:
+    # 仅本地开发用；上线前通过环境变量覆盖
+    secret: campuspass-dev-only-secret-please-change-in-prod-6f3c9a2b8d4e1f70
+    ttl: 7d
+  auth:
+    session-ttl: 7d
+  order:
+    # 未支付订单超时时间（分钟）；扫描间隔 / 首次延迟默认 30s
+    pay-timeout-minutes: 15
+    release-interval-ms: 30000
+    release-initial-delay-ms: 30000
+
+logging:
+  level:
+    com.campuspass: debug
